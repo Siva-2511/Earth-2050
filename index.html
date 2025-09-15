@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Earth in 2050 — Interactive Story</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap (only for simple layout) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Main styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Glass Navbar -->
+  <header class="site-header">
+    <nav class="nav-glass container-fluid d-flex align-items-center justify-content-between px-4 py-2" role="navigation" aria-label="Main">
+      <a class="brand d-flex align-items-center gap-2" href="#home">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div>
+          <div class="brand-title">Earth • 2050</div>
+          <small class="brand-sub">A short interactive story</small>
+        </div>
+      </a>
+
+      <ul class="nav-links d-none d-md-flex gap-3 list-unstyled mb-0 align-items-center">
+        <li><a class="nav-link" href="#scene-present">Present</a></li>
+        <li><a class="nav-link" href="#scene-transition">Shift</a></li>
+        <li><a class="nav-link" href="#scene-future">2050</a></li>
+        <li><a class="nav-link" href="#scene-hope">Hopeful 2050</a></li>
+        <li><a class="nav-link" href="#your-choice">Your Choice</a></li>
+        <li><a class="nav-link cta" href="#cta">Act</a></li>
+      </ul>
+
+      <button class="btn btn-sm btn-outline-light d-md-none" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="mobile-menu" hidden>
+      <a href="#scene-present">Present</a>
+      <a href="#scene-transition">Shift</a>
+      <a href="#scene-future">2050</a>
+      <a href="#scene-hope">Hopeful</a>
+      <a href="#your-choice">Your Choice</a>
+      <a href="#cta" class="btn btn-sm btn-light mt-2">Act</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-inner container text-center">
+        <div class="globe" aria-hidden="true">
+          <div class="globe-shadow"></div>
+          <div class="globe-core" role="img" aria-label="Rotating stylized earth"></div>
+        </div>
+        <h1 class="hero-title">The Earth in <span>2050</span></h1>
+        <p class="lead hero-sub">A short cinematic scroll. See the present, feel the shift, choose the future.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lg btn-outline-light" href="#scene-present">Begin the Journey</a>
+          <button class="btn btn-lg btn-accent" id="muteBtn" aria-pressed="false">Toggle Motion</button>
+        </div>
+        <div class="scroll-indicator" aria-hidden="true">
+          <span class="arrow"></span>
+          <small>Scroll</small>
+        </div>
+      </div>
+
+      <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C360,120 1080,0 1440,80 L1440,120 L0,120 Z" fill="currentColor" opacity="0.08"></path>
+      </svg>
+    </section>
+
+    <!-- PRESENT -->
+    <section id="scene-present" class="scene present">
+      <div class="container content">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <h2>Today — a living planet</h2>
+            <p class="copy">Forests, rivers and thriving communities. Nature and people coexist in balance — but trends show change is accelerating.</p>
+            <ul class="bullets">
+              <li>Forests provide habitat & clean air</li>
+              <li>Rivers support food & culture</li>
+              <li>Communities adapt with low-carbon tech</li>
+            </ul>
+          </div>
+          <div class="col-md-6 visual">
+            <div class="card-visual card-forest" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="divider" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 C480,80 960,0 1440,60 L1440,80 L0,80 Z" fill="currentColor" opacity="0.06"></path>
+      </svg>
+    </section>
+
+    <!-- TRANSITION -->
+    <section id="scene-transition" class="scene transition">
+      <div class="container content">
+        <div class="row align-items-center flex-md-row-reverse">
+          <div class="col-md-6">
+            <h2>The Shift — choices compound</h2>
+            <p class="copy">Urbanization, emissions and unchecked consumption slowly change the landscape — often with delayed consequences.</p>
+            <div class="stats-grid">
+              <div><strong>+X%</strong><span>Urban growth</span></div>
+              <div><strong>+X GT</strong><span>Carbon emissions</span></div>
+              <div><strong>—Y%</strong><span>Forest cover (projected)</span></div>
+            </div>
+          </div>
+          <div class="col-md-6 visual">
+            <div class="card-visual card-factory" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="divider flip" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,60 C480,0 960,80 1440,20 L1440,80 L0,80 Z" fill="currentColor" opacity="0.06"></path>
+      </svg>
+    </section>
+
+    <!-- 2050 DYSTOPIA -->
+    <section id="scene-future" class="scene future dystopia">
+      <div class="container content text-center">
+        <h2>2050 — A possible future</h2>
+        <p class="copy">Flooded streets, heatwaves and wildfires. Scarcity forces adaptation. This is one path — if trends continue.</p>
+        <div class="visual-hero">
+          <div class="card-visual card-dystopia" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <svg class="divider" viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,0 C360,80 1080,0 1440,60 L1440,80 L0,80 Z" fill="currentColor" opacity="0.06"></path>
+      </svg>
+    </section>
+
+    <!-- HOPEFUL 2050 -->
+    <section id="scene-hope" class="scene hope">
+      <div class="container content">
+        <div class="row align-items-center">
+          <div class="col-md-6 visual">
+            <div class="card-visual card-hope" aria-hidden="true"></div>
+          </div>
+          <div class="col-md-6">
+            <h2>Hopeful 2050 — what we can build</h2>
+            <p class="copy">Distributed renewable energy, resilient cities and restored ecosystems. Innovation and policy can create a different outcome.</p>
+            <div class="bullets">
+              <div>Solar, wind & storage at scale</div>
+              <div>Nature-based solutions</div>
+              <div>Community-led adaptation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="divider flip" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,60 C480,0 960,80 1440,20 L1440,80 L0,80 Z" fill="currentColor" opacity="0.06"></path>
+      </svg>
+    </section>
+
+    <!-- YOUR CHOICE: split slider -->
+    <section id="your-choice" class="scene choice">
+      <div class="container content text-center">
+        <h2>Your Choice — compare futures</h2>
+        <p class="copy">Drag the slider to reveal the hopeful world (left) and the dystopia (right). The midpoint is where decisions matter most.</p>
+
+        <div id="compare" class="compare-wrapper" aria-label="Comparison slider, drag to reveal">
+          <div class="compare-image left" id="cmp-left" aria-hidden="true"></div>
+          <div class="compare-image right" id="cmp-right" aria-hidden="true"></div>
+          <div class="compare-overlay"></div>
+          <button id="cmp-handle" class="compare-handle" aria-label="Comparison handle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>
+          <div class="compare-label label-left">Hopeful</div>
+          <div class="compare-label label-right">Dystopia</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta" class="scene cta">
+      <div class="container content text-center">
+        <h2>Act today — protect tomorrow</h2>
+        <p class="copy">Small actions scale. Policies, community initiatives and daily choices together shape our 2050. Start with one step.</p>
+        <div class="cta-actions d-flex gap-3 justify-content-center flex-wrap mt-3">
+          <a class="btn btn-lg btn-accent" href="#" onclick="openResources(event)">Learn actions</a>
+          <a class="btn btn-lg btn-outline-light" href="#" onclick="openShare(event)">Share this story</a>
+          <a class="btn btn-lg btn-light" href="#" onclick="downloadPoster(event)">Download poster</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer text-center">
+      <div class="container py-4 small muted">Built for hackathons • Customize visuals & copy • Accessibility-minded</div>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="script.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>
